@@ -1,0 +1,21 @@
+# Assistente Codex adicionou este trecho para ignorar dependencias instaladas localmente pelo npm.
+node_modules/
+
+# Assistente Codex adicionou este trecho para ignorar arquivo local com URL, usuario e senha reais.
+cypress.env.json
+
+# Assistente Codex adicionou este trecho para ignorar evidencias geradas automaticamente pelo Cypress.
+cypress/screenshots/
+cypress/videos/
+
+# Assistente Codex adicionou este trecho para ignorar temporariamente os testes de exemplo gerados pelo Cypress.
+# Esses exemplos serao removidos ou substituidos quando os testes E2E reais do item 6873 forem criados.
+cypress/e2e/1-getting-started/
+cypress/e2e/2-advanced-examples/
+
+# Assistente Codex adicionou este trecho para ignorar logs locais de instalacao/execucao do npm.
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+e2e
