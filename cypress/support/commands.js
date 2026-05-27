@@ -27,12 +27,12 @@
 // Assistente Codex adicionou este comando para centralizar o login no Docflow 360 usando credenciais locais do cypress.env.json.
 // O comando acessa a rota de login, preenche usuario/senha e envia o formulario para reutilizacao nos testes E2E.
 Cypress.Commands.add('loginDocflow360', () => {
-  const username = Cypress.env('DOCFLOW360_USERNAME')
-  const password = Cypress.env('DOCFLOW360_PASSWORD')
-  const loginPath = Cypress.env('DOCFLOW360_LOGIN_PATH') || '/login'
+  const username = Cypress.env('DOC360_USERNAME')
+  const password = Cypress.env('DOC360_PASSWORD')
+  const loginPath = Cypress.env('DOC360_LOGIN_PATH') || '/login'
 
-  expect(username, 'DOCFLOW360_USERNAME em cypress.env.json').to.be.a('string').and.not.be.empty
-  expect(password, 'DOCFLOW360_PASSWORD em cypress.env.json').to.be.a('string').and.not.be.empty
+  expect(username, 'DOC360_USERNAME em cypress.env.json').to.be.a('string').and.not.be.empty
+  expect(password, 'DOC360_PASSWORD em cypress.env.json').to.be.a('string').and.not.be.empty
 
   cy.visit(loginPath)
   cy.get('input[type="text"], input[name="username"], input[name="login"], input[name="usuario"]').first().type(username)

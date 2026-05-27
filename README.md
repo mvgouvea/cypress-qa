@@ -20,10 +20,10 @@ O assistente Codex adicionou o arquivo `cypress.env.example.json` como modelo pa
 
 ```json
 {
-  "DOCFLOW360_URL": "https://url-do-ambiente",
-  "DOCFLOW360_USERNAME": "seu_usuario",
-  "DOCFLOW360_PASSWORD": "sua_senha",
-  "DOCFLOW360_LOGIN_PATH": "/login"
+  "DOC360_URL": "https://url-do-ambiente",
+  "DOC360_USERNAME": "seu_usuario",
+  "DOC360_PASSWORD": "sua_senha",
+  "DOC360_LOGIN_PATH": "/login"
 }
 ```
 
@@ -31,13 +31,13 @@ O arquivo real `cypress.env.json` foi incluido no `.gitignore` para evitar versi
 
 O assistente Codex ajustou o `cypress.config.js` para buscar a URL base nesta ordem:
 
-1. Variavel de ambiente `DOCFLOW360_URL` definida no terminal.
-2. Campo `DOCFLOW360_URL` no arquivo local `cypress.env.json`.
+1. Variavel de ambiente `DOC360_URL` definida no terminal.
+2. Campo `DOC360_URL` no arquivo local `cypress.env.json`.
 
 Exemplo de uso temporario pelo PowerShell:
 
 ```powershell
-$env:DOCFLOW360_URL="https://url-do-ambiente"; npm run cy:open
+$env:DOC360_URL="https://url-do-ambiente"; npm run cy:open
 ```
 
 O assistente Codex adicionou o comando `cy.loginDocflow360()` em `cypress/support/commands.js` para centralizar o login do sistema nos testes.
