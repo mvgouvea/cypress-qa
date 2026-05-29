@@ -1,41 +1,48 @@
-// ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+// @Assistente Codex adicionou este trecho:
+// Disponibiliza comandos reutilizaveis de varredura visual em todos os testes.
+import './scan-commands'
 
-// Assistente Codex adicionou este comando para centralizar o login no Docflow 360 usando credenciais locais do cypress.env.json.
-// O comando acessa a rota de login, preenche usuario/senha e envia o formulario para reutilizacao nos testes E2E.
 Cypress.Commands.add('loginDocflow360', () => {
   const username = Cypress.env('DOC360_USERNAME')
   const password = Cypress.env('DOC360_PASSWORD')
   const loginPath = Cypress.env('DOC360_LOGIN_PATH') || '/login'
 
-  expect(username, 'DOC360_USERNAME em cypress.env.json').to.be.a('string').and.not.be.empty
-  expect(password, 'DOC360_PASSWORD em cypress.env.json').to.be.a('string').and.not.be.empty
+  // @Assistente Codex adicionou este trecho:
+  // Valida se as credenciais existem sem exibir usuario ou senha no log do Cypress.
+  if (!username) {
+    throw new Error('DOC360_USERNAME nao informado no cypress.env.json')
+  }
+
+  if (!password) {
+    throw new Error('DOC360_PASSWORD nao informado no cypress.env.json')
+  }
 
   cy.visit(loginPath)
-  cy.get('input[type="text"], input[name="username"], input[name="login"], input[name="usuario"]').first().type(username)
-  cy.get('input[type="password"]').first().type(password, { log: false })
-  cy.get('button[type="submit"], button').contains(/entrar|login|acessar/i).click()
+
+  // @Assistente Codex adicionou este trecho:
+  // Aguarda a tela de login carregar exibindo os campos de usuario e senha antes de preencher.
+  cy.get('input[autocomplete="username"]', { timeout: 30000 }).should('be.visible')
+  cy.get('input[autocomplete="current-password"]', { timeout: 30000 }).should('be.visible')
+
+  // @Assistente Codex adicionou este trecho:
+  // Preenche o campo de usuario pelo atributo autocomplete da tela de login.
+  cy.get('input[autocomplete="username"]').clear().type(username)
+
+  // @Assistente Codex adicionou este trecho:
+  // Preenche o campo de senha pelo atributo autocomplete sem registrar a senha no log do Cypress.
+  cy.get('input[autocomplete="current-password"]').clear().type(password, { log: false })
+
+  // @Assistente Codex adicionou este trecho:
+  // Clica no botao submit identificado pelo aria-label Entrar.
+  cy.get('button[type="submit"][aria-label="Entrar"]').should('be.enabled').click()
+})
+
+Cypress.Commands.add('confirmarLoginDoc360', () => {
+  // @Assistente Codex adicionou este trecho:
+  // Confirma automaticamente que o login redirecionou para a pagina principal do sistema.
+  cy.location('pathname', { timeout: 60000 }).should('eq', '/principal/home')
+
+  // @Assistente Codex adicionou este trecho:
+  // Confirma que a area autenticada renderizou algum conteudo apos o redirecionamento.
+  cy.get('body', { timeout: 30000 }).should('be.visible')
 })

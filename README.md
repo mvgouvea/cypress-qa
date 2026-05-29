@@ -4,9 +4,11 @@ Projeto Cypress para apoiar o item 6873 - Parametrizar nome do produto e titular
 
 ## Configuracoes adicionadas pelo assistente Codex
 
-O assistente Codex adicionou a configuracao `baseUrl` em `cypress.config.js` para permitir que os testes usem rotas relativas do Docflow 360, como `/principal/home`, sem repetir a URL completa.
+O assistente Codex adicionou a configuracao `baseUrl` em `cypress.config.js` para permitir que os testes usem rotas relativas do produto, como `/principal/home`, sem repetir a URL completa.
 
 O assistente Codex adicionou `viewportWidth` e `viewportHeight` em `cypress.config.js` para padronizar a resolucao desktop durante a varredura visual.
+
+O assistente Codex adicionou `screenshotsFolder` em `cypress.config.js` para salvar screenshots gerados pelo Cypress em `reports/screenshots`.
 
 O assistente Codex adicionou os scripts abaixo em `package.json` para facilitar a execucao do Cypress:
 
